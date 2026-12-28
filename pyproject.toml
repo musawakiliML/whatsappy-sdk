@@ -7,7 +7,7 @@ license = "MIT LICENSE"
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.10"
+python = "^3.11"
 pydantic = {extras = ["email", "timezone"], version = "^2.13.4"}
 requests = "^2.34.2"
 httpx = "^0.28.1"
@@ -18,6 +18,7 @@ pytest-cov = "^7.1.0"
 types-requests = "^2.33.0.20260518"
 mike = "^2.2.0"
 pydantic-settings = "^2.14.2"
+fastapi = "^0.169.1"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.1.1"
