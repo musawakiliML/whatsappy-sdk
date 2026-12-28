@@ -13,6 +13,8 @@ class WhatsAppConfig(BaseSettings):
     Phone_number_id: str
     DEBUG: BOOL
     API_VERSION: STR
+
+    Return: WhatsAppConfig instance
     """
 
     api_version: str = DEFAULT_GRAPH_API_VERSION
