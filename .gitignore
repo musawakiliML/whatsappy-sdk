@@ -146,6 +146,9 @@ venv.bak/
 # mkdocs documentation
 /site
 
+# internal docs
+internal-docs/
+
 # mypy
 .mypy_cache/
 .dmypy.json
