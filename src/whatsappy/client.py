@@ -19,10 +19,20 @@ from config import WhatsAppConfig
 
 # Define a generic type variable for response models
 T = TypeVar("T", bound=BaseModel)
-Settings = WhatsAppConfig()
-print(Settings.debug)
 
-#
+# Helper Functions
+
+
+def _environment() -> WhatsAppConfig:
+    """
+    Load environment variables and return a WhatsAppConfig instance.
+
+    Returns:
+        WhatsAppConfig: An instance of WhatsAppConfig with loaded environment variables.
+    """
+    return WhatsAppConfig()
+
+
 # # Creating The Main Client Class
 # class WhatsApp:
 #     """Main class for the WhatsApp API client."""
