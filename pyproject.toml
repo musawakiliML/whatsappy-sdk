@@ -9,12 +9,10 @@ readme = "README.md"
 [tool.poetry.dependencies]
 python = "^3.11"
 pydantic = {extras = ["email", "timezone"], version = "^2.13.4"}
-requests = "^2.34.2"
 httpx = "^0.28.1"
 types-requests = "^2.33.0.20260518"
 mike = "^2.2.0"
 pydantic-settings = "^2.14.2"
-fastapi = "^0.169.1"
 
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.1.1"
@@ -27,13 +25,16 @@ ruff = "^0.15.20"
 isort = "^8.0.1"
 mypy = "^2.1.0"
 respx = "^0.23.1"
+requests = "^2.34.2"
+fastapi = "^0.169.1"
+
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.pytest.ini_options]
-testspaths = ["tests"]
+testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.coverage.run]
