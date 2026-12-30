@@ -9,7 +9,7 @@ from typing import TypeVar
 # from isort import settings
 from pydantic import BaseModel
 
-from config import WhatsAppConfig
+from .config import WhatsAppConfig
 # from api.messages import Messages
 # from models.message import ReadResponse, SendResponse
 # from exceptions import APIError, ProtocolError, TransportError

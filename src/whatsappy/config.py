@@ -1,7 +1,7 @@
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from constants import DEFAULT_GRAPH_API_VERSION, DEFAULT_TIMEOUT, DEFAULT_BASE_URL
+from .constants import DEFAULT_GRAPH_API_VERSION, DEFAULT_TIMEOUT, DEFAULT_BASE_URL
 
 
 class WhatsAppConfig(BaseSettings):
