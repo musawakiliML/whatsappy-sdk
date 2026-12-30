@@ -1,4 +1,5 @@
 import httpx
+import pytest
 
 from whatsappy.client import WhatsAppClient
 from whatsappy.constants import (
@@ -6,7 +7,11 @@ from whatsappy.constants import (
     DEFAULT_GRAPH_API_VERSION,
 )
 
-
+from whatsappy.exceptions import (
+    APIError,
+    AuthenticationError,
+    RateLimitError,
+)
 def test_request_construction(valid_env):
 
     def handler(request):
@@ -49,3 +54,35 @@ def test_client_context_manager(valid_env):
         assert not client._http.is_closed
 
     assert client._http.is_closed
+
+@pytest.mark.parametrize(
+    "status_code, expected_error",
+    [
+        (400, APIError),
+        (401, AuthenticationError),
+        (429, RateLimitError),
+        (500, APIError),
+    ],
+)
+def test_http_errors(
+    valid_env,
+    status_code,
+    expected_error,
+):
+
+    def handler(request):
+        return httpx.Response(status_code)
+
+    transport = httpx.MockTransport(handler)
+
+    with WhatsAppClient(transport=transport) as client:
+
+        with pytest.raises(expected_error) as exc:
+
+            client._request(
+                "POST",
+                "123456789/messages",
+            )
+
+        assert type(exc.value) is expected_error
+        assert exc.value.status_code == status_code
