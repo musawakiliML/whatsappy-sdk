@@ -26,7 +26,7 @@ def test_request_construction(valid_env):
         assert request.method == "POST"
 
         assert request.headers["Authorization"] == (
-            "Bearer fake-test-token"
+            "Bearer test_access_token"
         )
 
         return httpx.Response(

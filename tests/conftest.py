@@ -21,7 +21,7 @@ def valid_env(isolated_env):
     env_file = isolated_env / ".env"
 
     env_file.write_text(
-        "WHATSAPP_ACCESS_TOKEN=Bearer test_access_token\n"
+        "WHATSAPP_ACCESS_TOKEN=test_access_token\n"
         "WHATSAPP_VERIFY_TOKEN=test_verify_token\n"
         "WHATSAPP_PHONE_NUMBER_ID=1234567890\n"
         "WHATSAPP_APP_SECRET=test_app_secret\n",

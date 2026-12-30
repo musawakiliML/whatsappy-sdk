@@ -17,7 +17,7 @@ def test_load_config_from_env(valid_env):
     # Load WhatsAppConfig
     whatsapp_config = WhatsAppConfig()
 
-    assert whatsapp_config.access_token.get_secret_value() == "Bearer test_access_token"
+    assert whatsapp_config.access_token.get_secret_value() == "test_access_token"
     assert whatsapp_config.phone_number_id == "1234567890"
 
     # Load WebhookConfig
