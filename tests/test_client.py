@@ -11,6 +11,7 @@ from whatsappy.exceptions import (
     APIError,
     AuthenticationError,
     RateLimitError,
+    NetworkError,
 )
 def test_request_construction(valid_env):
 
@@ -86,3 +87,21 @@ def test_http_errors(
 
         assert type(exc.value) is expected_error
         assert exc.value.status_code == status_code
+
+def test_network_timeout(valid_env):
+
+    def handler(request):
+        raise httpx.ReadTimeout(
+            "Simulated timeout",
+            request=request,
+        )
+
+    transport = httpx.MockTransport(handler)
+
+    with WhatsAppClient(transport=transport) as client:
+
+        with pytest.raises(NetworkError):
+            client._request(
+                "POST",
+                "123456789/messages",
+            )
