@@ -36,16 +36,16 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-      - Getting Started:
-          - Installation: getting-started/installation.md
-          - Configuration: getting-started/configuration.md
-          - Quickstart: getting-started/quickstart.md
-      - Guides:
-          - Text messages: guides/text-messages.md
-          - Error handling: guides/errors.md
-      - API Reference: reference/api.md
-      - Development:
-          - Architecture: development/architecture.md
-          - Testing and Contributing: development/testing.md
-          - Roadmap: development/roadmap.md
-      - Changelog: changelog.md
+  - Getting Started:
+      - Installation: getting-started/installation.md
+      - Configuration: getting-started/configuration.md
+      - Quickstart: getting-started/quickstart.md
+  - Guides:
+      - Text messages: guides/text-messages.md
+      - Error handling: guides/errors.md
+  - API Reference: reference/api.md
+  - Development:
+      - Architecture: development/architecture.md
+      - Testing and Contributing: development/testing.md
+      - Roadmap: development/roadmap.md
+  - Changelog: changelog.md
