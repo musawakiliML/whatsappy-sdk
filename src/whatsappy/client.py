@@ -6,6 +6,7 @@ from typing import Any, NoReturn
 
 from .config import WhatsAppConfig
 from .constants import DEFAULT_BASE_URL
+from .api.messages import MessageResourceAPI
 
 from .exceptions import (
     APIError,
@@ -86,6 +87,7 @@ class WhatsAppClient:
 
         base_url = f"{DEFAULT_BASE_URL}/{self._config.api_version}/"
 
+        # Initialize the HTTP client with the base URL, authorization header, and optional transport
         self._http = httpx.Client(
             base_url=base_url,
             headers={
@@ -96,6 +98,11 @@ class WhatsAppClient:
             timeout=self._config.timeout,
             follow_redirects=False,
             transport=transport,
+        )
+        # Initialize API resource classes
+        self.messages = MessageResourceAPI(
+            client=self,
+            phone_number_id=self._config.phone_number_id,
         )
 
     # Internal method to execute HTTP requests and handle errors
