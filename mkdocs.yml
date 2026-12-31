@@ -1,12 +1,26 @@
 site_name: WhatsAppy SDK
-site_description: Modern Python SDK for the Meta WhatsApp Cloud API
+site_description: Build WhatsApp applications, not HTTP requests. A modern Python SDK for the Meta WhatsApp Cloud API.
 site_author: Musa Adamu Wakili
+site_url: https://musawakiliml.github.io/whatsappy-sdk/
 repo_url: https://github.com/musawakiliML/whatsappy-sdk
-repo_name: whatsappy-sdk
+repo_name: musawakiliML/whatsappy-sdk
+edit_uri: edit/main/docs/
 
 theme:
   name: material
-
+  palette:
+    - scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
   features:
     - navigation.instant
     - navigation.sections
@@ -19,3 +33,19 @@ markdown_extensions:
   - admonition
   - pymdownx.highlight
   - pymdownx.superfences
+
+nav:
+  - Home: index.md
+      - Getting Started:
+          - Installation: getting-started/installation.md
+          - Configuration: getting-started/configuration.md
+          - Quickstart: getting-started/quickstart.md
+      - Guides:
+          - Text messages: guides/text-messages.md
+          - Error handling: guides/errors.md
+      - API Reference: reference/api.md
+      - Development:
+          - Architecture: development/architecture.md
+          - Testing and Contributing: development/testing.md
+          - Roadmap: development/roadmap.md
+      - Changelog: changelog.md
