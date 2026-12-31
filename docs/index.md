@@ -5,7 +5,7 @@
 A lightweight, typed Python toolkit for building applications on top of the Meta WhatsApp Cloud API. Start with a single text message and build from there.
 
 ```python
-from whatsappy.client import WhatsAppClient
+from whatsappy import WhatsAppClient
 
 with WhatsAppClient() as client:
     result = client.messages.send_text(
