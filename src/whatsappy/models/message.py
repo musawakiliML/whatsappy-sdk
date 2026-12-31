@@ -8,6 +8,7 @@ class MessageReference(BaseModel):
 
     id: str = Field(alias="id", min_length=1)
 
+
 class SendMessageResponse(BaseModel):
     """Response returned after submitting a WhatsApp message to the Meta API"""
 

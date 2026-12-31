@@ -16,9 +16,10 @@ from .exceptions import (
     NetworkError,
 )
 
+
 # Internal method to handle API requests
 def _raise_api_error(response: httpx.Response) -> NoReturn:
-    """Translate an unsuccessful Graph API response into an SDK error. """
+    """Translate an unsuccessful Graph API response into an SDK error."""
 
     try:
         payload = response.json()
@@ -41,11 +42,7 @@ def _raise_api_error(response: httpx.Response) -> NoReturn:
 
     error_data = error.get("error_data")
 
-    details = (
-        error_data.get("details")
-        if isinstance(error_data, dict)
-        else None
-    )
+    details = error_data.get("details") if isinstance(error_data, dict) else None
 
     error_type: type[APIError]
 
@@ -72,6 +69,7 @@ def _raise_api_error(response: httpx.Response) -> NoReturn:
         retry_after=response.headers.get("Retry-After"),
         details=details if isinstance(details, str) else None,
     )
+
 
 class WhatsAppClient:
     """Synchronous HTTP Client for WhatsApp API"""
