@@ -1,10 +1,11 @@
 [tool.poetry]
 name = "whatsappy-sdk"
-version = "0.1"
+version = "0.1.0"
 description = "WhatsAppy — Build WhatsApp applications, not HTTP requests."
 authors = ["Musa Adamu Wakili <musawakiliml@hotmail.com>"]
-license = "MIT LICENSE"
+license = "MIT"
 readme = "README.md"
+packages = [{include = "whatsappy", from = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.11"

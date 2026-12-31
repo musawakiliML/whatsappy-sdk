@@ -1,17 +1,29 @@
-# Welcome to MkDocs
+# WhatsAppy SDK
 
-For full documentation visit [mkdocs.org](https://www.mkdocs.org).
+**Build WhatsApp applications, not HTTP requests.**
 
-## Commands
+A lightweight, typed Python toolkit for building applications on top of the Meta WhatsApp Cloud API. Start with a single text message and build from there.
 
-* `mkdocs new [dir-name]` - Create a new project.
-* `mkdocs serve` - Start the live-reloading docs server.
-* `mkdocs build` - Build the documentation site.
-* `mkdocs -h` - Print help message and exit.
+```python
+from whatsappy import WhatsAppClient
 
-## Project layout
+with WhatsAppClient() as client:
+    result = client.messages.send_text(
+        to="+64210000000",
+        body="Hello from WhatsAppy!",
+    )
+    print(result.message_id)
+```
 
-    mkdocs.yml    # The configuration file.
-    docs/
-        index.md  # The documentation homepage.
-        ...       # Other markdown pages, images and other files.
+## Start here
+
+- [Installation](getting-started/installation.md) — install the package.
+- [Configuration](getting-started/configuration.md) — set up your Meta credentials safely.
+- [Quickstart](getting-started/quickstart.md) — send your first message.
+- [API reference](reference/api.md) — explore the public methods and models.
+
+## Release scope
+
+Version 0.1.0 supports synchronous text-message submission, validation, typed message IDs and structured errors. It does not yet implement inbound webhook processing, media, templates or async messaging.
+
+WhatsAppy is an independent open-source project maintained by Musa Adamu Wakili.
