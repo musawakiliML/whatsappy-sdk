@@ -5,9 +5,18 @@ site_url: https://musawakiliml.github.io/whatsappy-sdk/
 repo_url: https://github.com/musawakiliML/whatsappy-sdk
 repo_name: musawakiliML/whatsappy-sdk
 edit_uri: edit/main/docs/
+extra_css:
+  - stylesheets/extra.css
 
 theme:
   name: material
+
+  icon:
+    logo: material/message-text-outline
+
+    font:
+      text: Inter
+      code: JetBrains Mono
   palette:
     - scheme: default
       primary: teal
@@ -30,6 +39,7 @@ theme:
     - content.code.annotate
 
 markdown_extensions:
+  - attr_list
   - admonition
   - pymdownx.highlight
   - pymdownx.superfences

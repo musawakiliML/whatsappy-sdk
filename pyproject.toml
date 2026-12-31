@@ -13,6 +13,7 @@ pydantic = {extras = ["email", "timezone"], version = "^2.13.4"}
 httpx = "^0.28.1"
 pydantic-settings = "^2.14.2"
 
+
 [tool.poetry.group.dev.dependencies]
 pytest = "^9.1.1"
 pytest-cov = "^7.1.0"
@@ -28,6 +29,7 @@ requests = "^2.34.2"
 fastapi = "^0.169.1"
 types-requests = "^2.33.0.20260518"
 mike = "^2.2.0"
+twine = "^7.0.0"
 
 [build-system]
 requires = ["poetry-core"]
