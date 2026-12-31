@@ -5,7 +5,7 @@ description = "WhatsAppy — Build WhatsApp applications, not HTTP requests."
 authors = ["Musa Adamu Wakili <musawakiliml@hotmail.com>"]
 license = "MIT"
 readme = "README.md"
-package = [{include = "whatsappy", from = "src"}]
+packages = [{include = "whatsappy", from = "src"}]
 
 [tool.poetry.dependencies]
 python = "^3.11"
