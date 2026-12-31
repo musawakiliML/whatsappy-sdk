@@ -1,8 +1,26 @@
 # WhatsAppy SDK
 
-**Build WhatsApp applications, not HTTP requests.**
+<p class="wa-tagline">
+    Build WhatsApp applications, not HTTP requests.
+</p>
 
-A lightweight, typed Python toolkit for building applications on top of the Meta WhatsApp Cloud API. Start with a single text message and build from there.
+A lightweight, typed Python SDK for building applications
+with the Meta WhatsApp Cloud API.
+
+[Get started](getting-started/installation.md){ .md-button .md-button--primary }
+[API reference](reference/api.md){ .md-button }
+
+<div class="wa-message">
+    Hello from WhatsAppy! 👋
+</div>
+
+## Installation
+
+```bash
+pip install whatsappy-sdk
+```
+
+## Quickstart
 
 ```python
 from whatsappy import WhatsAppClient
@@ -10,7 +28,7 @@ from whatsappy import WhatsAppClient
 with WhatsAppClient() as client:
     result = client.messages.send_text(
         to="+64210000000",
-        body="Hello from WhatsAppy!",
+        body="Hello from WhatsAppy! 👋",
     )
     print(result.message_id)
 ```

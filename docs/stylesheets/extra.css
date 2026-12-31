@@ -1,0 +1,76 @@
+/* WhatsAppy SDK — Light theme */
+
+[data-md-color-scheme="default"] {
+    --md-primary-fg-color: #176b50;
+    --md-primary-fg-color--light: #248563;
+    --md-primary-fg-color--dark: #104c39;
+    --md-accent-fg-color: #15803d;
+    --md-typeset-a-color: #176b50;
+
+    --wa-bubble-bg: #eaf6ef;
+    --wa-bubble-fg: #183e29;
+}
+
+/* Dark theme */
+
+[data-md-color-scheme="slate"] {
+    --md-primary-fg-color: #164d3b;
+    --md-accent-fg-color: #4ade80;
+    --md-default-bg-color: #101d19;
+    --md-code-bg-color: #192b24;
+    --md-typeset-a-color: #6ee7b7;
+
+    --wa-bubble-bg: #234c39;
+    --wa-bubble-fg: #dcfce7;
+}
+
+/* Header */
+
+.md-header {
+    box-shadow: none;
+}
+
+.md-header__title {
+    font-weight: 600;
+}
+
+/* Typography */
+
+.md-typeset h1 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+}
+
+.md-typeset h2 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Code blocks and buttons */
+
+.md-typeset pre > code {
+    border-radius: 10px;
+}
+
+.md-typeset .md-button {
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Homepage */
+
+.wa-tagline {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.wa-message {
+    width: fit-content;
+    max-width: 90%;
+    margin: 1.5rem 0 1.5rem auto;
+    padding: 0.8rem 1.2rem;
+    background: var(--wa-bubble-bg);
+    color: var(--wa-bubble-fg);
+    border-radius: 16px 16px 4px 16px;
+}
