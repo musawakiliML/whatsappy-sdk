@@ -1,6 +1,7 @@
 import os
 import pytest
 
+
 @pytest.fixture
 def isolated_env(tmp_path, monkeypatch):
     """Isolate configuration test from the real environment variables."""

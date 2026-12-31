@@ -7,10 +7,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from ..exceptions import (
-    ProtocolError,
-    RequestValidationError
-)
+from ..exceptions import ProtocolError, RequestValidationError
 
 from ..models.message import SendMessageResponse
 
@@ -38,61 +35,51 @@ class MessageResourceAPI:
         *,
         preview_url: bool = False,
     ) -> SendMessageResponse:
+        """Send a Text Message via the WhatsApp API."""
 
-       """Send a Text Message via the WhatsApp API."""
-
-       # Check Phone Number Format (E.164)
-       if (
-           not isinstance(to, str)
-           or not re.fullmatch(r"\+?[1-9][0-9]{1,14}", to)
-       ):
-           raise RequestValidationError(
+        # Check Phone Number Format (E.164)
+        if not isinstance(to, str) or not re.fullmatch(r"\+?[1-9][0-9]{1,14}", to):
+            raise RequestValidationError(
                 "Invalid 'to' phone number format. Must be in E.164 format."
                 "International numbers should start with a '+' followed by the country code and subscriber number."
             )
 
-       # Check Body Content format and length
-       if (
-           not isinstance(body, str)
-           or not body.strip()
-           or len(body) > 4096
-       ):
-           raise RequestValidationError(
+        # Check Body Content format and length
+        if not isinstance(body, str) or not body.strip() or len(body) > 4096:
+            raise RequestValidationError(
                 "Invalid 'body' content. Must be a non-empty string with a maximum length of 4096 characters."
             )
 
-       # Check Preview URL format
-       if not isinstance(preview_url, bool):
-           raise RequestValidationError(
-               "Invalid 'preview_url' value. Must be a boolean."
+        # Check Preview URL format
+        if not isinstance(preview_url, bool):
+            raise RequestValidationError(
+                "Invalid 'preview_url' value. Must be a boolean."
             )
 
-       # Prepare the payload for the API request
-       payload = {
-           "messaging_product": "whatsapp",
-           "recipient_type": "individual",
-           "to": to.removeprefix("+"),
-           "type": "text",
-           "text": {
-               "body": body,
-               "preview_url": preview_url,
-           },
-       }
+        # Prepare the payload for the API request
+        payload = {
+            "messaging_product": "whatsapp",
+            "recipient_type": "individual",
+            "to": to.removeprefix("+"),
+            "type": "text",
+            "text": {
+                "body": body,
+                "preview_url": preview_url,
+            },
+        }
 
-       # Send the request to the WhatsApp API using the client
-       response = self._client._request(
-           method="POST",
-           endpoint=self._endpoint,
-           json=payload,
-       )
+        # Send the request to the WhatsApp API using the client
+        response = self._client._request(
+            method="POST",
+            endpoint=self._endpoint,
+            json=payload,
+        )
 
-       # Parse the response and handle potential errors
-       try:
-           return SendMessageResponse.model_validate_json(
-               response.content
-           )
+        # Parse the response and handle potential errors
+        try:
+            return SendMessageResponse.model_validate_json(response.content)
 
-       except ValidationError:
-           raise ProtocolError(
-               "Unexpected response format from WhatsApp API."
-           ) from None
+        except ValidationError:
+            raise ProtocolError(
+                "Unexpected response format from WhatsApp API."
+            ) from None

@@ -13,8 +13,9 @@ from whatsappy.exceptions import (
     RateLimitError,
     NetworkError,
 )
-def test_request_construction(valid_env):
 
+
+def test_request_construction(valid_env):
     def handler(request):
         expected_url = (
             f"{DEFAULT_BASE_URL.rstrip('/')}/"
@@ -25,21 +26,16 @@ def test_request_construction(valid_env):
         assert str(request.url) == expected_url
         assert request.method == "POST"
 
-        assert request.headers["Authorization"] == (
-            "Bearer test_access_token"
-        )
+        assert request.headers["Authorization"] == ("Bearer test_access_token")
 
         return httpx.Response(
             status_code=200,
-            json={
-                "messages": [{"id": "wamid.test"}]
-            },
+            json={"messages": [{"id": "wamid.test"}]},
         )
 
     transport = httpx.MockTransport(handler)
 
     with WhatsAppClient(transport=transport) as client:
-
         response = client._request(
             "POST",
             "123456789/messages",
@@ -49,12 +45,13 @@ def test_request_construction(valid_env):
     assert response.status_code == 200
     assert response.json()["messages"][0]["id"] == "wamid.test"
 
-def test_client_context_manager(valid_env):
 
+def test_client_context_manager(valid_env):
     with WhatsAppClient() as client:
         assert not client._http.is_closed
 
     assert client._http.is_closed
+
 
 @pytest.mark.parametrize(
     "status_code, expected_error",
@@ -70,16 +67,13 @@ def test_http_errors(
     status_code,
     expected_error,
 ):
-
     def handler(request):
         return httpx.Response(status_code)
 
     transport = httpx.MockTransport(handler)
 
     with WhatsAppClient(transport=transport) as client:
-
         with pytest.raises(expected_error) as exc:
-
             client._request(
                 "POST",
                 "123456789/messages",
@@ -88,8 +82,8 @@ def test_http_errors(
         assert type(exc.value) is expected_error
         assert exc.value.status_code == status_code
 
-def test_network_timeout(valid_env):
 
+def test_network_timeout(valid_env):
     def handler(request):
         raise httpx.ReadTimeout(
             "Simulated timeout",
@@ -99,12 +93,12 @@ def test_network_timeout(valid_env):
     transport = httpx.MockTransport(handler)
 
     with WhatsAppClient(transport=transport) as client:
-
         with pytest.raises(NetworkError):
             client._request(
                 "POST",
                 "123456789/messages",
             )
+
 
 @pytest.mark.parametrize(
     "status_code, code, expected_error",
@@ -135,15 +129,14 @@ def test_meta_error_codes(
     transport = httpx.MockTransport(handler)
 
     with WhatsAppClient(transport=transport) as client:
-
         with pytest.raises(expected_error) as exc:
             client._request("POST", "123456789/messages")
 
         assert type(exc.value) is expected_error
         assert exc.value.code == code
 
-def test_api_error_metadata(valid_env):
 
+def test_api_error_metadata(valid_env):
     def handler(request):
         return httpx.Response(
             400,
@@ -152,9 +145,7 @@ def test_api_error_metadata(valid_env):
                 "error": {
                     "code": 130429,
                     "fbtrace_id": "test-trace-id",
-                    "error_data": {
-                        "details": "Throughput limit reached"
-                    },
+                    "error_data": {"details": "Throughput limit reached"},
                 }
             },
         )
@@ -162,7 +153,6 @@ def test_api_error_metadata(valid_env):
     transport = httpx.MockTransport(handler)
 
     with WhatsAppClient(transport=transport) as client:
-
         with pytest.raises(RateLimitError) as exc:
             client._request("POST", "123456789/messages")
 
@@ -173,8 +163,8 @@ def test_api_error_metadata(valid_env):
         assert error.retry_after == "60"
         assert error.details == "Throughput limit reached"
 
-def test_non_json_api_error(valid_env):
 
+def test_non_json_api_error(valid_env):
     def handler(request):
         return httpx.Response(
             502,
@@ -184,7 +174,6 @@ def test_non_json_api_error(valid_env):
     transport = httpx.MockTransport(handler)
 
     with WhatsAppClient(transport=transport) as client:
-
         with pytest.raises(APIError) as exc:
             client._request("POST", "123456789/messages")
 

@@ -31,7 +31,7 @@ class APIError(WhatsAppError):
         subcode: int | None = None,
         trace_id: str | None = None,
         retry_after: str | None = None,
-        details: str | None = None
+        details: str | None = None,
     ):
         self.status_code = status_code
         self.code = code
