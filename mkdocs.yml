@@ -50,6 +50,7 @@ nav:
       - Installation: getting-started/installation.md
       - Configuration: getting-started/configuration.md
       - Quickstart: getting-started/quickstart.md
+      - Google Colab: getting-started/google-colab.md
   - Guides:
       - Text messages: guides/text-messages.md
       - Error handling: guides/errors.md
