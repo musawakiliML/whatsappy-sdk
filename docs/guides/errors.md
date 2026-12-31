@@ -13,7 +13,7 @@ All SDK-specific exceptions inherit from `WhatsAppError`. Configuration validati
 
 ```python
 from pydantic import ValidationError
-from whatsappy.client import WhatsAppClient
+from whatsappy import WhatsAppClient
 from whatsappy.exceptions import (
     AuthenticationError,
     RateLimitError,
