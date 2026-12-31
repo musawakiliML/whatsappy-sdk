@@ -1,39 +1,20 @@
-"""Wire models for outgoing responses and incoming requests from the WhatsApp API."""
+"""Data Models for WhatsApp messages."""
 
-from pydantic import BaseModel, ConfigDict, Field
-
-
-class WireModel(BaseModel):
-    """Base model for wire models to preserve the original field names from the WhatsApp API."""
-
-    model_config = ConfigDict(extra="allow", populate_by_name=True)
+from pydantic import BaseModel, Field
 
 
-class MessageReference(WireModel):
-    """Model for Message Reference in the WhatsApp API."""
+class MessageReference(BaseModel):
+    """Reference to a message accepted by meta API"""
 
-    id: str = Field(alias="id")
+    id: str = Field(alias="id", min_length=1)
 
+class SendMessageResponse(BaseModel):
+    """Response returned after submitting a WhatsApp message to the Meta API"""
 
-class SendResponse(WireModel):
-    """Model for Send Response in the WhatsApp API."""
-
-    messages: list[MessageReference] = Field(alias="messages")
-    contact: str = Field(alias="contact")
-    messaging_product: str | None = None
+    messages: list[MessageReference] = Field(alias="messages", min_length=1)
 
     @property
     def message_id(self) -> str:
+        """Return the first accepted message ID from the response."""
+
         return self.messages[0].id
-
-
-class ReadResponse(WireModel):
-    """Model for Read response in the WhatsApp API."""
-
-    success: bool = Field(alias="success")
-
-
-class Text(WireModel):
-    """Model for Text in the WhatsApp API."""
-
-    body: str = Field(alias="body")
