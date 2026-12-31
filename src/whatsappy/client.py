@@ -2,7 +2,7 @@
 
 import httpx
 
-from typing import Any
+from typing import Any, NoReturn
 
 from .config import WhatsAppConfig
 from .constants import DEFAULT_BASE_URL
@@ -15,6 +15,62 @@ from .exceptions import (
     NetworkError,
 )
 
+# Internal method to handle API requests
+def _raise_api_error(response: httpx.Response) -> NoReturn:
+    """Translate an unsuccessful Graph API response into an SDK error. """
+
+    try:
+        payload = response.json()
+
+    except ValueError:
+        payload = {}
+
+    error = payload.get("error") if isinstance(payload, dict) else None
+
+    if not isinstance(error, dict):
+        error = {}
+
+    code = error.get("code")
+
+    if type(code) is not int:
+        code = None
+
+    subcode = error.get("error_subcode")
+    trace_id = error.get("fbtrace_id")
+
+    error_data = error.get("error_data")
+
+    details = (
+        error_data.get("details")
+        if isinstance(error_data, dict)
+        else None
+    )
+
+    error_type: type[APIError]
+
+    if code in {0, 190}:
+        error_type = AuthenticationError
+
+    elif code in {4, 80007, 130429, 131056}:
+        error_type = RateLimitError
+
+    elif code is None:
+        error_type = {
+            401: AuthenticationError,
+            429: RateLimitError,
+        }.get(response.status_code, APIError)
+
+    else:
+        error_type = APIError
+
+    raise error_type(
+        status_code=response.status_code,
+        code=code,
+        subcode=subcode if type(subcode) is int else None,
+        trace_id=trace_id if isinstance(trace_id, str) else None,
+        retry_after=response.headers.get("Retry-After"),
+        details=details if isinstance(details, str) else None,
+    )
 
 class WhatsAppClient:
     """Synchronous HTTP Client for WhatsApp API"""
@@ -26,7 +82,7 @@ class WhatsAppClient:
     ) -> None:
         """Initialize WhatsAppClient with configuration and HTTP client"""
 
-        self._config = WhatsAppConfig()
+        self._config = WhatsAppConfig()  # type: ignore[call-arg]
 
         base_url = f"{DEFAULT_BASE_URL}/{self._config.api_version}/"
 
@@ -42,6 +98,7 @@ class WhatsAppClient:
             transport=transport,
         )
 
+    # Internal method to execute HTTP requests and handle errors
     def _request(
         self,
         method: str,
@@ -68,15 +125,7 @@ class WhatsAppClient:
             ) from None
 
         if not response.is_success:
-            error_type = {
-                401: AuthenticationError,
-                429: RateLimitError,
-            }.get(response.status_code, APIError)
-
-            raise error_type(
-                status_code=response.status_code,
-                retry_after=response.headers.get("Retry-After"),
-            )
+            _raise_api_error(response)
 
         return response
 

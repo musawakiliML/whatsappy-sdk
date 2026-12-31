@@ -31,12 +31,14 @@ class APIError(WhatsAppError):
         subcode: int | None = None,
         trace_id: str | None = None,
         retry_after: str | None = None,
+        details: str | None = None
     ):
         self.status_code = status_code
         self.code = code
         self.subcode = subcode
         self.trace_id = trace_id
         self.retry_after = retry_after
+        self.details = details
 
         super().__init__(
             f"WhatsApp API request failed (HTTP {status_code}, code={code})"
